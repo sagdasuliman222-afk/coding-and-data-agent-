@@ -1,0 +1,7 @@
+pandas
+openpyxl
+matplotlib
+openai-agents
+pytest
+pydantic==2.8.2
+python-json-logger ==2.0.7
