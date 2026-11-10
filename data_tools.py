@@ -1,9 +1,7 @@
 
 import json
 from pathlib import Path
-
 import pandas as pd
-
 from agents import function_tool
 from security import (
     resolve_input,
@@ -24,16 +22,11 @@ def read_dataset(filename: str) -> pd.DataFrame:
         df = pd.read_csv(path, nrows=MAX_ROWS + 1)
     else:
         df = pd.read_excel(path, nrows=MAX_ROWS + 1)
-
     if len(df) > MAX_ROWS:
         raise ValueError(f"Maximum rows limit is {MAX_ROWS}.")
-
     if len(df.columns) > MAX_COLUMNS:
         raise ValueError(f"Maximum columns limit is {MAX_COLUMNS}.")
-
     return df
-
-
 def inspect_file(filename: str) -> dict:
     """Inspect dataset structure and missing values."""
 

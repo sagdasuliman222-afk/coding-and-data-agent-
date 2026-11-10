@@ -26,14 +26,7 @@ BASE_DIR = Path(__file__).resolve().parent
 OUTPUT_DIR = BASE_DIR / "outputs"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-DATASET_NAME = "student_data.xlsx"
-
-
-# --------------------------------------------------
-# Save results
-# --------------------------------------------------
-
+DATASET_NAME = "student_data.xlsx"# Save result# ----------------------------------------------
 def save_results(results, filename="multi_task_results.json"):
     output_file = OUTPUT_DIR / filename
 
@@ -48,19 +41,14 @@ def save_results(results, filename="multi_task_results.json"):
 
     print(f"\nResults saved to: {output_file.resolve()}")
 
-
-# --------------------------------------------------
 # OFFLINE MODE
-# --------------------------------------------------
 
 def run_offline_mode():
 
-    print("\n========== OFFLINE MODE ==========")
+    print("\n OFFLINE MODE ==========")
     print("Running local Python data tools.")
     print("No OpenAI API calls will be made.\n")
-
     results = []
-
     try:
         # Task 1: Inspect dataset
         print("[1/3] Inspecting dataset...")
@@ -132,11 +120,7 @@ def run_offline_mode():
     print("\n========== OFFLINE MODE FINISHED ==========")
 
     return results
-
-
-# --------------------------------------------------
 # API MODE
-# --------------------------------------------------
 
 async def run_agent_task(task_name, prompt):
 
@@ -214,7 +198,7 @@ async def run_api_mode():
             "prompt": (
                 "Write Python code that reads an Excel file "
                 "and calculates the average of numeric columns. "
-                "Do not execute the code."
+                
             )
         }
     ]
@@ -232,18 +216,11 @@ async def run_api_mode():
 
     save_results(results)
 
-    print("\n========== API MODE FINISHED ==========")
-
-
-# --------------------------------------------------
+    print("\n API MODE FINISHED ==========")
 # MAIN MENU
-# --------------------------------------------------
-
 async def main():
 
-    print("\n======================================")
     print(" CODING & DATA ANALYSIS AGENT")
-    print("======================================")
 
     print("\nChoose execution mode:")
     print("1. Offline Mode")

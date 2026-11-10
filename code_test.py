@@ -3,7 +3,6 @@ import ast
 import py_compile
 from pathlib import Path
 
-
 def validate_python_code(code: str):
     """
     Validate Python code before execution.

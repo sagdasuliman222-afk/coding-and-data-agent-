@@ -1,11 +1,8 @@
-# agents_config.py
-
 import json
 import os
 
 from dotenv import load_dotenv
 from agents import Agent, function_tool
-
 from data_tools import (
     inspect_file as inspect_file_impl,
     analyze_file as analyze_file_impl,
@@ -13,21 +10,12 @@ from data_tools import (
 )
 
 from guardrails import coding_data_input_guardrail
-
-
-# ==========================================================
 # Environment
-# ==========================================================
-
 load_dotenv()
 
 MODEL = os.getenv("OPENAI_MODEL", "gpt-5-mini")
 
-
-# ==========================================================
 # DATA TOOLS
-# ==========================================================
-
 @function_tool
 def inspect_dataset(filename: str) -> str:
     """Inspect a CSV or XLSX file inside the inputs folder."""
@@ -46,8 +34,6 @@ def analyze_dataset(filename: str) -> str:
         analyze_file_impl(filename),
         ensure_ascii=False,
     )
-
-
 @function_tool
 def review_dataset_report(report_name: str) -> str:
     """Validate a generated JSON summary report."""
@@ -56,12 +42,7 @@ def review_dataset_report(report_name: str) -> str:
         review_report_impl(report_name),
         ensure_ascii=False,
     )
-
-
-# ==========================================================
 # REVIEWER AGENT
-# ==========================================================
-
 reviewer_agent = Agent(
     name="Reviewer Agent",
     model=MODEL,
@@ -80,11 +61,7 @@ You are the independent report reviewer.
         review_dataset_report
     ],
 )
-
-
-# ==========================================================
 # DATA ANALYSIS AGENT
-# ==========================================================
 
 data_analysis_agent = Agent(
     name="Data Analysis Agent",
@@ -120,30 +97,17 @@ Do not execute generated code.
         reviewer_agent
     ],
 )
-
-
-# ==========================================================
 # CODING AGENT
-# ==========================================================
-
 coding_agent = Agent(
     name="Coding Agent",
     model=MODEL,
 
     instructions="""
 You are a professional Python coding assistant.
-
 Help write, explain, debug, and improve code.
-
-Do not execute generated code.
-Do not use eval or exec.
-Do not run shell commands.
-Do not install packages.
-Do not access arbitrary files.
 
 If the request requires inspecting or analyzing
 a dataset, hand off to Data Analysis Agent.
-
 Clearly distinguish suggested code from code
 actually executed.
 """,
@@ -152,12 +116,7 @@ actually executed.
         data_analysis_agent
     ],
 )
-
-
-# ==========================================================
 # ORCHESTRATOR AGENT
-# ==========================================================
-
 orchestrator_agent = Agent(
     name="Coding & Data Analysis Orchestrator",
     model=MODEL,
@@ -175,7 +134,6 @@ Classify each request and delegate it appropriately.
   Coding Agent may hand off to Data Analysis Agent.
 
 Never claim a file was analyzed unless the tools confirm it.
-
 Never execute arbitrary generated code.
 """,
 

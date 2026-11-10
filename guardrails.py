@@ -1,5 +1,4 @@
 # guardrails.py
-
 from agents import (
     Agent,
     input_guardrail,
@@ -8,13 +7,9 @@ from agents import (
 from typing import Any
 from pathlib import Path
 
-
-# ==========================================================
 # Basic application-level validation
-# ==========================================================
-
 ALLOWED_KEYWORDS = [
-    "data",
+  "data",
     "dataset",
     "excel",
     "xlsx",
@@ -120,11 +115,7 @@ def validate_python_code(code: str) -> tuple[bool, str]:
 
     return True, "Python code passed guardrails."
 
-
-# ==========================================================
 # Agents SDK Input Guardrail
-# ==========================================================
-
 guardrail_agent = Agent(
     name="Input Security Guardrail",
     model="gpt-5-mini",
